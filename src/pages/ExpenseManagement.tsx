@@ -316,7 +316,6 @@ const ExpenseManagement: React.FC = () => {
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [clearing, setClearing] = useState(false);
-  const [pendingEditId, setPendingEditId] = useState<string | null>(null);
   const [form, setForm] = useState<FormData>(emptyForm(currentUser?.id ?? ""));
 
   const rawExpenses = useMemo(() => {

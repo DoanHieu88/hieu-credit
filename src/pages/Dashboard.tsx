@@ -2,8 +2,6 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { useData } from "../context/DataContext";
-import usersData from "../data/users.json";
-import { User } from "../types";
 import "./Dashboard.css";
 
 // Try to import QR image — falls back gracefully if file doesn't exist yet
@@ -168,7 +166,6 @@ const Dashboard: React.FC = () => {
         <span className="spinner-lg" />
       </div>
     );
-  const users = usersData as User[];
   const myDebts = isAdmin() ? getAllDebts() : getDebtsByUser(currentUser!.id);
   const myExpenses = isAdmin()
     ? getAllExpenses()
