@@ -1,0 +1,142 @@
+[
+  {
+    "id": "d7",
+    "userId": "2",
+    "category": "Ăn uống",
+    "debtName": "Xiên bẩn T7",
+    "amount": 75000,
+    "note": "Ăn uống tháng 7",
+    "userNote": "",
+    "createdAt": "2026-07-01"
+  },
+  {
+    "id": "d8",
+    "userId": "2",
+    "category": "Ăn uống",
+    "debtName": "Jollibee T7",
+    "amount": 75000,
+    "note": "Ăn uống tháng 7",
+    "userNote": "",
+    "createdAt": "2026-07-01"
+  },
+  {
+    "id": "d9",
+    "userId": "2",
+    "category": "Ăn uống",
+    "debtName": "Bún gạo lứt",
+    "amount": 45000,
+    "note": "Ăn uống tháng 7",
+    "userNote": "",
+    "createdAt": "2026-07-01"
+  },
+  {
+    "id": "d10",
+    "userId": "2",
+    "category": "Ăn uống",
+    "debtName": "Bánh mướt",
+    "amount": 35000,
+    "note": "Ăn uống tháng 7",
+    "userNote": "",
+    "createdAt": "2026-07-01"
+  },
+  {
+    "id": "d11",
+    "userId": "2",
+    "category": "Ăn uống",
+    "debtName": "Bánh ép",
+    "amount": 25000,
+    "note": "Ăn uống tháng 7",
+    "userNote": "",
+    "createdAt": "2026-07-01"
+  },
+  {
+    "id": "d12",
+    "userId": "2",
+    "category": "Giải trí",
+    "debtName": "Giao lưu T7",
+    "amount": 50000,
+    "note": "Giao lưu tháng 7",
+    "userNote": "",
+    "createdAt": "2026-07-01"
+  },
+  {
+    "id": "d13",
+    "userId": "2",
+    "category": "Ăn uống",
+    "debtName": "Chi tiêu ăn uống T7",
+    "amount": 1000000,
+    "note": "Tổng chi tiêu ăn uống tháng 7",
+    "userNote": "",
+    "createdAt": "2026-07-01"
+  },
+  {
+    "id": "d14",
+    "userId": "3",
+    "category": "Ăn uống",
+    "debtName": "cầu lông tháng 6",
+    "amount": 70000,
+    "note": "Ăn uống tháng 7",
+    "userNote": "",
+    "createdAt": "2026-07-01"
+  },
+  {
+    "id": "d15",
+    "userId": "3",
+    "category": "Ăn uống",
+    "debtName": "Bánh ép",
+    "amount": 79000,
+    "note": "Ăn uống tháng 7",
+    "userNote": "",
+    "createdAt": "2026-07-01"
+  },
+  {
+    "id": "d16",
+    "userId": "3",
+    "category": "Ăn uống",
+    "debtName": "Bingsu",
+    "amount": 65000,
+    "note": "Ăn uống tháng 7",
+    "userNote": "",
+    "createdAt": "2026-07-01"
+  },
+  {
+    "id": "d18",
+    "userId": "3",
+    "category": "Ăn uống",
+    "debtName": "Nướng",
+    "amount": 180000,
+    "note": "Ăn uống tháng 7",
+    "userNote": "",
+    "createdAt": "2026-07-01"
+  },
+  {
+    "id": "d19",
+    "userId": "3",
+    "category": "Giải trí",
+    "debtName": "Giao lưu T7",
+    "amount": 50000,
+    "note": "Giao lưu tháng 7",
+    "userNote": "",
+    "createdAt": "2026-07-01"
+  },
+  {
+    "userId": "2",
+    "category": "Giải trí",
+    "debtName": "Cầu lông t7",
+    "amount": 110000,
+    "note": "",
+    "userNote": "",
+    "id": "d_1786378688590_vef0b",
+    "createdAt": "2026-08-10"
+  },
+  {
+    "userId": "3",
+    "category": "Giải trí",
+    "debtName": "Cầu lông t7",
+    "amount": 175000,
+    "note": "",
+    "userNote": "",
+    "id": "d_1786379024542_pmtzf",
+    "createdAt": "2026-08-10"
+  }
+]

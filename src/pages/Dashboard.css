@@ -1,0 +1,451 @@
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ── Stat cards ──────────────────────────────────────────────────────────── */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.stat-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition);
+}
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.stat-icon.purple {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+.stat-icon.green {
+  background: var(--success-light);
+  color: var(--success);
+}
+.stat-icon.red {
+  background: var(--danger-light);
+  color: var(--danger);
+}
+.stat-icon.yellow {
+  background: var(--warning-light);
+  color: var(--warning);
+}
+
+.stat-info {
+  min-width: 0;
+}
+.stat-label {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+.stat-value {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Section cards ───────────────────────────────────────────────────────── */
+.section-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.section-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* ── Simple list ─────────────────────────────────────────────────────────── */
+.simple-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.simple-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: var(--bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+.simple-item-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.simple-item-cat {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.simple-item-date {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+.simple-item-owner {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.amount-red {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--danger);
+}
+.amount-green {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--success);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 32px 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 640px) {
+  .stat-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 400px) {
+  .stat-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Clickable stat card ─────────────────────────────────────────────────── */
+.stat-card-link {
+  cursor: pointer;
+  position: relative;
+}
+.stat-card-link:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+  border-color: var(--primary);
+}
+.stat-card-link:active {
+  transform: translateY(0);
+}
+
+.stat-arrow {
+  font-size: 1.3rem;
+  color: var(--text-muted);
+  margin-left: auto;
+  flex-shrink: 0;
+  transition:
+    color var(--transition),
+    transform var(--transition);
+  line-height: 1;
+}
+.stat-card-link:hover .stat-arrow {
+  color: var(--primary);
+  transform: translateX(3px);
+}
+
+/* ── Section link button ─────────────────────────────────────────────────── */
+.section-link {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--primary);
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  transition:
+    background var(--transition),
+    color var(--transition);
+  white-space: nowrap;
+}
+.section-link:hover {
+  background: var(--primary-light);
+}
+
+/* ── Clickable list item ─────────────────────────────────────────────────── */
+.simple-item-link {
+  cursor: pointer;
+  transition:
+    background var(--transition),
+    border-color var(--transition),
+    transform 0.1s;
+}
+.simple-item-link:hover {
+  background: var(--primary-light);
+  border-color: var(--primary);
+}
+.simple-item-link:active {
+  transform: scale(0.99);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   PAYMENT SECTION
+   ══════════════════════════════════════════════════════════════════════════ */
+.payment-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+/* ── Header + tabs ───────────────────────────────────────────────────────── */
+.payment-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px 0;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.payment-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.payment-tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--bg);
+  border-radius: var(--radius);
+  padding: 3px;
+  border: 1px solid var(--border);
+}
+
+.payment-tab {
+  padding: 6px 14px;
+  border-radius: calc(var(--radius) - 2px);
+  border: none;
+  background: transparent;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.payment-tab.active {
+  background: var(--bg-card);
+  color: var(--primary);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+.payment-tab:hover:not(.active) {
+  color: var(--text-primary);
+}
+
+/* ── QR tab ──────────────────────────────────────────────────────────────── */
+.payment-qr-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  gap: 12px;
+}
+
+.payment-qr-img {
+  width: 100%;
+  max-width: 320px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: block;
+}
+
+.payment-qr-hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-align: center;
+  margin: 0;
+}
+
+/* ── Info tab ────────────────────────────────────────────────────────────── */
+.payment-info-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 20px;
+  gap: 8px;
+}
+
+.payment-bank-logo {
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.payment-bank-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.payment-holder {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: 0.02em;
+}
+
+.payment-stk-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 20px;
+  width: 100%;
+  max-width: 320px;
+}
+
+.payment-stk-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.payment-stk-value {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.payment-stk-number {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+}
+
+.payment-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background: var(--bg-card);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.payment-copy-btn:hover {
+  background: var(--primary-light);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.payment-copy-btn.copied {
+  background: var(--success-light);
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.payment-note {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-align: center;
+  margin: 8px 0;
+}
+
+@media (max-width: 480px) {
+  .payment-stk-number {
+    font-size: 1.35rem;
+  }
+  .payment-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ── QR placeholder (when image not yet added) ───────────────────────────── */
+.payment-qr-placeholder {
+  width: 100%;
+  max-width: 280px;
+  aspect-ratio: 1;
+  background: var(--bg);
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px;
+}
+.pqp-icon {
+  font-size: 2.5rem;
+}
+.pqp-text {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin: 0;
+}
+.pqp-hint {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-align: center;
+  margin: 0;
+  line-height: 1.6;
+}
+.pqp-hint code {
+  background: var(--primary-light);
+  color: var(--primary);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+}

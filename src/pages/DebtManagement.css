@@ -1,0 +1,613 @@
+/* ── Page layout ─────────────────────────────────────────────────────────── */
+.dm-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ── Toolbar ─────────────────────────────────────────────────────────────── */
+.dm-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.dm-search {
+  flex: 1;
+  min-width: 200px;
+  position: relative;
+}
+.dm-search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+  display: flex;
+}
+.dm-search input {
+  width: 100%;
+  padding: 9px 12px 9px 38px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  background: var(--bg-card);
+  outline: none;
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+.dm-search input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+.dm-filter select {
+  padding: 9px 32px 9px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  background: var(--bg-card);
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2394a3b8' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  transition: border-color var(--transition);
+}
+.dm-filter select:focus {
+  border-color: var(--primary);
+}
+
+/* ── Table card ──────────────────────────────────────────────────────────── */
+.table-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.table-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.table-header-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.table-count {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  background: var(--bg);
+  padding: 2px 8px;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+thead th {
+  padding: 11px 16px;
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+tbody td {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.875rem;
+  vertical-align: middle;
+}
+tbody tr:last-child td {
+  border-bottom: none;
+}
+tbody tr {
+  transition: background var(--transition);
+}
+tbody tr:hover {
+  background: #fafbff;
+}
+
+.td-category {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.td-amount {
+  font-weight: 700;
+  color: var(--danger);
+  white-space: nowrap;
+}
+.td-amount-green {
+  font-weight: 700;
+  color: var(--success);
+  white-space: nowrap;
+}
+.td-note {
+  color: var(--text-secondary);
+  max-width: 200px;
+}
+.td-date {
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.td-owner {
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.td-actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.note-text {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 180px;
+}
+.no-note {
+  color: var(--text-muted);
+  font-style: italic;
+  font-size: 0.82rem;
+}
+
+/* ── Category badge ──────────────────────────────────────────────────────── */
+.cat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+/* ── Empty ───────────────────────────────────────────────────────────────── */
+.table-empty {
+  text-align: center;
+  padding: 48px 16px;
+}
+.table-empty-icon {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+.table-empty-text {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* ── Form ────────────────────────────────────────────────────────────────── */
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mform-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.mform-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+.mform-input,
+.mform-select,
+.mform-textarea {
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  background: var(--bg);
+  outline: none;
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition);
+  font-family: inherit;
+}
+.mform-input:focus,
+.mform-select:focus,
+.mform-textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+  background: #fff;
+}
+.mform-textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 4px;
+}
+
+/* ── Admin user tabs ─────────────────────────────────────────────────────── */
+.user-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.user-tab {
+  padding: 7px 16px;
+  border-radius: 99px;
+  border: 1.5px solid var(--border);
+  background: var(--bg-card);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.user-tab:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.user-tab.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+}
+
+/* Divider between view-tabs and clear-tabs */
+.tab-divider {
+  width: 1px;
+  height: 24px;
+  background: var(--border);
+  margin: 0 4px;
+  flex-shrink: 0;
+}
+
+/* Clear-all button per user */
+.user-tab-clear {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 99px;
+  border: 1.5px solid var(--danger-light);
+  background: var(--danger-light);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--danger);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.user-tab-clear:hover {
+  background: var(--danger);
+  color: #fff;
+  border-color: var(--danger);
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.35);
+}
+
+/* ── Note edit inline ────────────────────────────────────────────────────── */
+.note-edit-wrap {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.note-edit-input {
+  flex: 1;
+  padding: 5px 8px;
+  border: 1.5px solid var(--primary);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  outline: none;
+  background: #fff;
+}
+
+@media (max-width: 640px) {
+  .dm-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .dm-search {
+    min-width: unset;
+  }
+  table {
+    font-size: 0.82rem;
+  }
+  thead th,
+  tbody td {
+    padding: 10px 10px;
+  }
+  .td-note {
+    display: none;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   USER MOBILE CARD LAYOUT
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Summary bar ─────────────────────────────────────────────────────────── */
+.user-summary-bar {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  padding: 16px 20px;
+}
+
+.usb-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.usb-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.usb-value {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1;
+}
+.usb-value.red {
+  color: var(--danger);
+}
+.usb-value.green {
+  color: var(--success);
+}
+
+.usb-divider {
+  width: 1px;
+  height: 36px;
+  background: var(--border);
+  margin: 0 16px;
+  flex-shrink: 0;
+}
+
+.usb-add-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.35);
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+.usb-add-btn:hover {
+  transform: scale(1.07);
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.45);
+}
+.usb-add-btn:active {
+  transform: scale(0.96);
+}
+
+/* ── Card list ───────────────────────────────────────────────────────────── */
+.user-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ── Single card ─────────────────────────────────────────────────────────── */
+.user-card-item {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition:
+    box-shadow 0.15s,
+    transform 0.15s;
+}
+.user-card-item:active {
+  transform: scale(0.995);
+}
+.user-card-item.expense {
+  border-left: 3px solid var(--success);
+}
+.user-card-item:not(.expense) {
+  border-left: 3px solid var(--danger);
+}
+
+/* Top row: icon + name + amount */
+.uci-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.uci-cat-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.uci-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.uci-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.uci-cat {
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.uci-amount {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--danger);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.uci-amount.green {
+  color: var(--success);
+}
+
+/* Notes */
+.uci-admin-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  background: #fefce8;
+  border: 1px solid #fde68a;
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  font-size: 0.82rem;
+}
+
+.uci-user-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  background: var(--primary-light);
+  border: 1px solid #c7d2fe;
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  font-size: 0.82rem;
+}
+
+.uci-note-label {
+  font-weight: 700;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.uci-note-text {
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+/* Footer row */
+.uci-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 4px;
+  border-top: 1px solid var(--border);
+}
+
+.uci-date {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.uci-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.uci-btn-edit,
+.uci-btn-delete {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.uci-btn-edit {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+.uci-btn-edit:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+.uci-btn-delete {
+  background: var(--danger-light);
+  color: var(--danger);
+}
+.uci-btn-delete:hover {
+  background: var(--danger);
+  color: #fff;
+}
+
+/* Inline note edit inside card */
+.user-card-item .note-edit-wrap {
+  flex: 1;
+}
+.user-card-item .note-edit-input {
+  width: 100%;
+  padding: 6px 10px;
+  font-size: 0.85rem;
+  border: 1.5px solid var(--primary);
+  border-radius: var(--radius-sm);
+  outline: none;
+  background: #fff;
+}
+.user-card-item .note-text,
+.user-card-item .no-note {
+  max-width: unset;
+  white-space: normal;
+  line-height: 1.4;
+}

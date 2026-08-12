@@ -1,0 +1,126 @@
+/* ── Backdrop ────────────────────────────────────────────────────────────── */
+.troll-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(5px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px;
+  z-index: 9999;
+  animation: trollFadeIn .2s ease;
+}
+@keyframes trollFadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ── Box ─────────────────────────────────────────────────────────────────── */
+.troll-box {
+  position: relative;
+  background: var(--troll-bg, #fff);
+  border-radius: 24px;
+  padding: 40px 32px 28px;
+  width: 100%; max-width: 460px;
+  box-shadow:
+    0 24px 64px rgba(0,0,0,.22),
+    0 0 0 2px var(--troll-accent, #6366f1);
+  overflow: hidden;
+  text-align: center;
+  animation: trollPop .4s cubic-bezier(.34, 1.56, .64, 1);
+}
+@keyframes trollPop {
+  from { transform: scale(.55) rotate(-6deg); opacity: 0; }
+  to   { transform: scale(1)   rotate(0deg);  opacity: 1; }
+}
+
+/* ── Close button ────────────────────────────────────────────────────────── */
+.troll-close {
+  position: absolute; top: 14px; right: 14px;
+  background: rgba(0,0,0,.07); border: none; cursor: pointer;
+  color: var(--text-secondary, #64748b);
+  width: 32px; height: 32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .15s, color .15s, transform .15s;
+}
+.troll-close:hover {
+  background: rgba(0,0,0,.13);
+  color: var(--text-primary, #0f172a);
+  transform: rotate(90deg);
+}
+
+/* ── Confetti ────────────────────────────────────────────────────────────── */
+.troll-confetti {
+  position: absolute;
+  top: -12px;
+  animation: confettiFall 2.8s ease-in forwards;
+  pointer-events: none;
+}
+@keyframes confettiFall {
+  0%   { transform: translateY(0)    rotate(0deg);   opacity: 1; }
+  80%  { opacity: 1; }
+  100% { transform: translateY(520px) rotate(900deg); opacity: 0; }
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+.troll-header { margin-bottom: 20px; }
+
+.troll-emoji {
+  font-size: 4rem;
+  display: block;
+  margin-bottom: 10px;
+  animation: trollBounce 1.1s ease infinite;
+}
+@keyframes trollBounce {
+  0%,100% { transform: translateY(0) scale(1); }
+  50%     { transform: translateY(-10px) scale(1.08); }
+}
+
+.troll-title {
+  font-size: 1.15rem; font-weight: 800;
+  color: var(--troll-accent, #6366f1);
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* ── Lines ───────────────────────────────────────────────────────────────── */
+.troll-lines {
+  display: flex; flex-direction: column; gap: 8px;
+  margin-bottom: 24px;
+}
+.troll-line {
+  font-size: .875rem;
+  color: var(--text-secondary, #64748b);
+  background: rgba(0,0,0,.04);
+  border-radius: 10px;
+  padding: 9px 14px;
+  text-align: left;
+  line-height: 1.55;
+  margin: 0;
+  border-left: 3px solid var(--troll-accent, #6366f1);
+}
+
+/* ── Footer ──────────────────────────────────────────────────────────────── */
+.troll-footer { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+
+.troll-stamp {
+  font-size: .7rem;
+  color: var(--text-muted, #94a3b8);
+  font-style: italic;
+  margin: 0;
+}
+
+.troll-btn {
+  background: var(--troll-accent, #6366f1);
+  color: #fff;
+  border: none; border-radius: 99px;
+  padding: 13px 32px;
+  font-size: .95rem; font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(0,0,0,.18);
+  transition: transform .15s, box-shadow .15s, opacity .15s;
+}
+.troll-btn:hover  { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,0,0,.22); opacity: .92; }
+.troll-btn:active { transform: scale(.96); }
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .troll-box   { padding: 32px 18px 22px; }
+  .troll-title { font-size: 1rem; }
+  .troll-emoji { font-size: 3rem; }
+}

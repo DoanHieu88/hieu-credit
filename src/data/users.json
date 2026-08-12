@@ -1,0 +1,26 @@
+[
+  {
+    "id": "1",
+    "username": "admin",
+    "password": "admin123",
+    "name": "Quản Trị Viên",
+    "role": "admin",
+    "avatar": "A"
+  },
+  {
+    "id": "2",
+    "username": "anhthu",
+    "password": "123456",
+    "name": "Anh Thư ",
+    "role": "user",
+    "avatar": "A"
+  },
+  {
+    "id": "3",
+    "username": "nganne",
+    "password": "123456",
+    "name": "Ngân Nè",
+    "role": "user",
+    "avatar": "B"
+  }
+]
