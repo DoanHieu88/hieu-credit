@@ -314,7 +314,6 @@ const ExpenseManagement: React.FC = () => {
     updateExpense,
     deleteExpense,
     clearExpensesByUser,
-    markAllExpensesTransferredByUser,
     loading,
   } = useData();
 
@@ -329,7 +328,6 @@ const ExpenseManagement: React.FC = () => {
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [clearing, setClearing] = useState(false);
-  const [markingAll, setMarkingAll] = useState(false);
   const [togglingId, setTogglingId] = useState<string | null>(null);
   const [form, setForm] = useState<FormData>(emptyForm(currentUser?.id ?? ""));
 
@@ -357,9 +355,6 @@ const ExpenseManagement: React.FC = () => {
   }, [rawExpenses, search, catFilter]);
 
   const total = filtered.reduce((s, e) => s + e.amount, 0);
-  const transferredCount = filtered.filter((e) => e.transferred).length;
-  const allTransferred =
-    filtered.length > 0 && transferredCount === filtered.length;
   const getUserName = (id: string) =>
     (usersData as User[]).find((u) => u.id === id)?.name ?? id;
 
@@ -412,15 +407,6 @@ const ExpenseManagement: React.FC = () => {
       setDeleteId(null);
     } finally {
       setDeleting(false);
-    }
-  };
-  const handleMarkAllTransferred = async (transferred: boolean) => {
-    if (!currentUser) return;
-    setMarkingAll(true);
-    try {
-      await markAllExpensesTransferredByUser(currentUser.id, transferred);
-    } finally {
-      setMarkingAll(false);
     }
   };
 
