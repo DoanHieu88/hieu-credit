@@ -355,7 +355,8 @@ tbody tr:hover {
 .user-summary-bar {
   display: flex;
   align-items: center;
-  gap: 0;
+  flex-wrap: wrap;
+  gap: 12px;
   background: var(--bg-card);
   border-radius: var(--radius-lg);
   border: 1px solid var(--border);
@@ -365,6 +366,7 @@ tbody tr:hover {
 
 .usb-item {
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 3px;
@@ -395,8 +397,71 @@ tbody tr:hover {
   width: 1px;
   height: 36px;
   background: var(--border);
-  margin: 0 16px;
+  margin: 0 8px;
   flex-shrink: 0;
+}
+
+/* Mobile: summary bar */
+@media (max-width: 480px) {
+  .user-summary-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .usb-item {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .usb-label {
+    font-size: 0.85rem;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--text-secondary);
+  }
+
+  .usb-value {
+    font-size: 1.1rem;
+  }
+
+  .usb-divider {
+    display: none;
+  }
+
+  /* Button row wrapper */
+  .user-summary-bar .usb-mark-all-btn,
+  .user-summary-bar .usb-add-btn {
+    border-radius: 0;
+    border: none;
+  }
+
+  .usb-mark-all-btn {
+    flex: 1;
+    justify-content: center;
+    padding: 14px 16px;
+    border-top: 1px solid var(--border) !important;
+    font-size: 0.85rem;
+  }
+
+  .usb-add-btn {
+    width: 52px;
+    height: auto;
+    padding: 14px 0;
+    border-top: 1px solid var(--border) !important;
+    border-left: 1px solid var(--border) !important;
+    box-shadow: none;
+  }
+
+  .usb-add-btn:hover {
+    transform: none;
+    box-shadow: none;
+  }
 }
 
 .usb-add-btn {
@@ -610,4 +675,108 @@ tbody tr:hover {
   max-width: unset;
   white-space: normal;
   line-height: 1.4;
+}
+
+/* ── Transfer status — user card button ─────────────────────────────────── */
+.uci-transfer-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+.uci-transfer-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-light);
+}
+.uci-transfer-btn.done {
+  background: #d1fae5;
+  border-color: #6ee7b7;
+  color: #065f46;
+}
+.uci-transfer-btn.done:hover {
+  background: #fee2e2;
+  border-color: #fca5a5;
+  color: var(--danger);
+}
+.uci-transfer-btn.loading {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+/* Card tint when transferred */
+.user-card-item.transferred {
+  opacity: 0.75;
+  background: #f0fdf4;
+  border-left-color: var(--success) !important;
+}
+
+/* ── Mark all button in summary bar ─────────────────────────────────────── */
+.usb-mark-all-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--radius);
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  color: var(--text-secondary);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.usb-mark-all-btn:hover:not(:disabled) {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-light);
+}
+.usb-mark-all-btn.done {
+  background: #d1fae5;
+  border-color: #6ee7b7;
+  color: #065f46;
+}
+.usb-mark-all-btn.done:hover:not(:disabled) {
+  background: #fee2e2;
+  border-color: #fca5a5;
+  color: var(--danger);
+}
+.usb-mark-all-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Admin table — transferred column ───────────────────────────────────── */
+.td-transferred {
+  white-space: nowrap;
+  text-align: center;
+}
+
+.transfer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.transfer-badge.yes {
+  background: #d1fae5;
+  color: #065f46;
+}
+.transfer-badge.no {
+  background: #f1f5f9;
+  color: #94a3b8;
 }

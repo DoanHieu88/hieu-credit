@@ -26,6 +26,8 @@ export interface Debt {
   /** Ghi chú của user — user tự thêm để cân đối */
   userNote: string;
   createdAt: string;
+  /** User đã chuyển tiền khoản này hay chưa */
+  transferred: boolean;
 }
 
 export interface Expense {
@@ -41,6 +43,8 @@ export interface Expense {
   userNote: string;
   createdAt: string;
   paidAt: string;
+  /** User đã chuyển tiền khoản này hay chưa */
+  transferred: boolean;
 }
 
 export interface AuthContextType {
@@ -52,6 +56,7 @@ export interface AuthContextType {
   ) => { success: boolean; message?: string; user?: User };
   logout: () => void;
   isAdmin: () => boolean;
+  updateUserName: (newName: string) => Promise<void>;
 }
 
 export interface DataContextType {
@@ -65,6 +70,10 @@ export interface DataContextType {
   updateDebt: (id: string, updates: Partial<Debt>) => Promise<void>;
   deleteDebt: (id: string) => Promise<void>;
   clearDebtsByUser: (userId: string) => Promise<void>;
+  markAllDebtsTransferredByUser: (
+    userId: string,
+    transferred: boolean,
+  ) => Promise<void>;
   getExpensesByUser: (userId: string) => Expense[];
   getAllExpenses: () => Expense[];
   addExpense: (
@@ -73,4 +82,8 @@ export interface DataContextType {
   updateExpense: (id: string, updates: Partial<Expense>) => Promise<void>;
   deleteExpense: (id: string) => Promise<void>;
   clearExpensesByUser: (userId: string) => Promise<void>;
+  markAllExpensesTransferredByUser: (
+    userId: string,
+    transferred: boolean,
+  ) => Promise<void>;
 }

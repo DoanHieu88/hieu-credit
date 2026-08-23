@@ -44,7 +44,7 @@ const PaymentSection: React.FC = () => {
   return (
     <div className="payment-card">
       <div className="payment-header">
-        <h3 className="payment-title">💳 Donate vô đây cho b</h3>
+        <h3 className="payment-title">💳 Donate vô đây cho tui</h3>
         <div className="payment-tabs">
           <button
             className={`payment-tab${tab === "qr" ? " active" : ""}`}
@@ -135,9 +135,7 @@ const PaymentSection: React.FC = () => {
           </div>
         </div>
       )}
-      <p className="payment-note">
-        Có chuyển tiền thì báo b 1 câu để b xoá,khồng thì b xin x2
-      </p>
+      <p className="payment-note">MÌNH XIN NHÉ !!</p>
     </div>
   );
 };
@@ -284,33 +282,6 @@ const Dashboard: React.FC = () => {
             >
               {fmt(remaining)}
             </div>
-          </div>
-          <span className="stat-arrow">›</span>
-        </div>
-
-        {/* Số khoản nợ → /debts */}
-        <div
-          className="stat-card stat-card-link"
-          onClick={() => navigate("/debts")}
-        >
-          <div className="stat-icon yellow">
-            <svg
-              width="22"
-              height="22"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-              <polyline points="14 2 14 8 20 8" />
-            </svg>
-          </div>
-          <div className="stat-info">
-            <div className="stat-label">Số khoản nợ</div>
-            <div className="stat-value">{myDebts.length} khoản</div>
           </div>
           <span className="stat-arrow">›</span>
         </div>

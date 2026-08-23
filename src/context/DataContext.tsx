@@ -77,10 +77,16 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({
     ])
       .then(([rawDebts, rawExpenses]) => {
         const validDebts = Array.isArray(rawDebts)
-          ? rawDebts.filter(isValidDebt)
+          ? rawDebts.filter(isValidDebt).map((d) => ({
+              ...d,
+              transferred: d.transferred === true,
+            }))
           : [];
         const validExpenses = Array.isArray(rawExpenses)
-          ? rawExpenses.filter(isValidExpense)
+          ? rawExpenses.filter(isValidExpense).map((e) => ({
+              ...e,
+              transferred: e.transferred === true,
+            }))
           : [];
         if (
           Array.isArray(rawDebts) &&
@@ -119,6 +125,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({
       ...created,
       userId: String(created.userId),
       amount: Number(created.amount) || 0,
+      transferred: created.transferred === true,
     };
     setDebts((prev) => [...prev, normalized]);
   }, []);
@@ -160,6 +167,26 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({
     setDebts((prev) => prev.filter((d) => d.userId !== userId));
   }, []);
 
+  const markAllDebtsTransferredByUser = useCallback(
+    async (userId: string, transferred: boolean) => {
+      const targets = debts.filter((d) => d.userId === userId);
+      // Optimistic update
+      setDebts((prev) =>
+        prev.map((d) => (d.userId === userId ? { ...d, transferred } : d)),
+      );
+      try {
+        await Promise.all(
+          targets.map((d) =>
+            gsPost("update", "debts", { id: d.id, updates: { transferred } }),
+          ),
+        );
+      } catch (e) {
+        console.error("markAllDebtsTransferredByUser error:", e);
+      }
+    },
+    [debts],
+  );
+
   // ── EXPENSES ──────────────────────────────────────────────────────────────
   const getExpensesByUser = useCallback(
     (uid: string) => expenses.filter((e) => e.userId === uid),
@@ -174,6 +201,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({
         ...created,
         userId: String(created.userId),
         amount: Number(created.amount) || 0,
+        transferred: created.transferred === true,
       };
       setExpenses((prev) => [...prev, normalized]);
     },
@@ -219,6 +247,29 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({
     setExpenses((prev) => prev.filter((e) => e.userId !== userId));
   }, []);
 
+  const markAllExpensesTransferredByUser = useCallback(
+    async (userId: string, transferred: boolean) => {
+      const targets = expenses.filter((e) => e.userId === userId);
+      // Optimistic update
+      setExpenses((prev) =>
+        prev.map((e) => (e.userId === userId ? { ...e, transferred } : e)),
+      );
+      try {
+        await Promise.all(
+          targets.map((e) =>
+            gsPost("update", "expenses", {
+              id: e.id,
+              updates: { transferred },
+            }),
+          ),
+        );
+      } catch (err) {
+        console.error("markAllExpensesTransferredByUser error:", err);
+      }
+    },
+    [expenses],
+  );
+
   // ── Error banner ──────────────────────────────────────────────────────────
   if (error) {
     return (
@@ -234,12 +285,14 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({
           updateDebt,
           deleteDebt,
           clearDebtsByUser,
+          markAllDebtsTransferredByUser,
           getExpensesByUser,
           getAllExpenses,
           addExpense,
           updateExpense,
           deleteExpense,
           clearExpensesByUser,
+          markAllExpensesTransferredByUser,
         }}
       >
         <div
@@ -321,12 +374,14 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({
         updateDebt,
         deleteDebt,
         clearDebtsByUser,
+        markAllDebtsTransferredByUser,
         getExpensesByUser,
         getAllExpenses,
         addExpense,
         updateExpense,
         deleteExpense,
         clearExpensesByUser,
+        markAllExpensesTransferredByUser,
       }}
     >
       {children}

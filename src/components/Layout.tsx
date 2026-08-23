@@ -1,8 +1,10 @@
-import React, { useState } from "react";
+import React, { useState, useCallback } from "react";
 import { Outlet, NavLink, useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { useData } from "../context/DataContext";
 import TrollModal from "./TrollModal";
+import ChangeNameModal from "./ChangeNameModal";
+import Toast from "./Toast";
 import "./Layout.css";
 
 const avatarColors = [
@@ -26,12 +28,37 @@ const routeMeta: Record<string, { title: string; sub: string }> = {
 };
 
 const Layout: React.FC = () => {
-  const { currentUser, logout, isAdmin } = useAuth();
+  const { currentUser, logout, isAdmin, updateUserName } = useAuth();
   const { loading, reload } = useData();
   const navigate = useNavigate();
   const location = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
+  const [showChangeNameModal, setShowChangeNameModal] = useState(false);
+  const [toast, setToast] = useState<{
+    message: string;
+    type: "success" | "error";
+    visible: boolean;
+  }>({
+    message: "",
+    type: "success",
+    visible: false,
+  });
+
+  const showToast = useCallback(
+    (message: string, type: "success" | "error" = "success") => {
+      setToast({ message, type, visible: true });
+    },
+    [],
+  );
+
+  const handleChangeName = useCallback(
+    async (newName: string) => {
+      await updateUserName(newName);
+      showToast(`OK! Hiếu ghi nhận tên bạn là ${newName}`);
+    },
+    [updateUserName, showToast],
+  );
 
   const handleLogout = () => {
     logout();
@@ -223,7 +250,29 @@ const Layout: React.FC = () => {
           <span
             className={`header-badge ${isAdmin() ? "badge-admin" : "badge-user"}`}
           >
-            {isAdmin() ? "👑 Admin" : "👤 User"}
+            {isAdmin() ? (
+              `👑 ${currentUser?.username}`
+            ) : (
+              <button
+                className="user-icon-btn"
+                onClick={() => setShowChangeNameModal(true)}
+                title="Đổi tên hiển thị"
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+              </button>
+            )}
           </span>
           <button
             onClick={handleReload}
@@ -267,6 +316,24 @@ const Layout: React.FC = () => {
 
       {/* Troll modal — auto shows after user login */}
       <TrollModal />
+
+      {/* Change name modal for user */}
+      {!isAdmin() && (
+        <ChangeNameModal
+          isOpen={showChangeNameModal}
+          onClose={() => setShowChangeNameModal(false)}
+          currentName={currentUser?.name ?? ""}
+          onSave={handleChangeName}
+        />
+      )}
+
+      {/* Toast notification */}
+      <Toast
+        message={toast.message}
+        type={toast.type}
+        isVisible={toast.visible}
+        onClose={() => setToast((prev) => ({ ...prev, visible: false }))}
+      />
     </div>
   );
 };

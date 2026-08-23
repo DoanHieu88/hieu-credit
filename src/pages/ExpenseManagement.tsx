@@ -170,12 +170,24 @@ const UserExpenseCard: React.FC<{
   onEdit: () => void;
   onDelete: () => void;
   onEditNote: (v: string) => void;
+  onToggleTransferred: () => void;
   isDeleting?: boolean;
-}> = ({ expense, onEdit, onDelete, onEditNote, isDeleting = false }) => {
+  isToggling?: boolean;
+}> = ({
+  expense,
+  onEdit,
+  onDelete,
+  onEditNote,
+  onToggleTransferred,
+  isDeleting = false,
+  isToggling = false,
+}) => {
   const c = catColors[expense.category] ?? catColors["Khác"];
   const emoji = catEmoji[expense.category] ?? "📌";
   return (
-    <div className="user-card-item expense">
+    <div
+      className={`user-card-item expense${expense.transferred ? " transferred" : ""}`}
+    >
       <div className="uci-top">
         <div
           className="uci-cat-icon"
@@ -302,6 +314,7 @@ const ExpenseManagement: React.FC = () => {
     updateExpense,
     deleteExpense,
     clearExpensesByUser,
+    markAllExpensesTransferredByUser,
     loading,
   } = useData();
 
@@ -316,6 +329,8 @@ const ExpenseManagement: React.FC = () => {
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [clearing, setClearing] = useState(false);
+  const [markingAll, setMarkingAll] = useState(false);
+  const [togglingId, setTogglingId] = useState<string | null>(null);
   const [form, setForm] = useState<FormData>(emptyForm(currentUser?.id ?? ""));
 
   const rawExpenses = useMemo(() => {
@@ -342,6 +357,9 @@ const ExpenseManagement: React.FC = () => {
   }, [rawExpenses, search, catFilter]);
 
   const total = filtered.reduce((s, e) => s + e.amount, 0);
+  const transferredCount = filtered.filter((e) => e.transferred).length;
+  const allTransferred =
+    filtered.length > 0 && transferredCount === filtered.length;
   const getUserName = (id: string) =>
     (usersData as User[]).find((u) => u.id === id)?.name ?? id;
 
@@ -373,6 +391,7 @@ const ExpenseManagement: React.FC = () => {
         amount,
         note: form.note,
         userNote: form.userNote,
+        transferred: false,
       };
       if (editItem) {
         await updateExpense(editItem.id, payload);
@@ -395,6 +414,28 @@ const ExpenseManagement: React.FC = () => {
       setDeleting(false);
     }
   };
+  const handleMarkAllTransferred = async (transferred: boolean) => {
+    if (!currentUser) return;
+    setMarkingAll(true);
+    try {
+      await markAllExpensesTransferredByUser(currentUser.id, transferred);
+    } finally {
+      setMarkingAll(false);
+    }
+  };
+
+  const handleToggleTransferred = async (
+    expenseId: string,
+    transferred: boolean,
+  ) => {
+    setTogglingId(expenseId);
+    try {
+      await updateExpense(expenseId, { transferred });
+    } finally {
+      setTogglingId(null);
+    }
+  };
+
   const handleClearExpenses = async () => {
     if (!clearUserId) return;
     setClearing(true);
@@ -527,7 +568,11 @@ const ExpenseManagement: React.FC = () => {
             <span className="usb-label">Số khoản</span>
             <span className="usb-value">{filtered.length} khoản</span>
           </div>
-          <button className="usb-add-btn" onClick={openAdd}>
+          <button
+            className="usb-add-btn"
+            style={{ width: "100%" }}
+            onClick={openAdd}
+          >
             <svg
               width="18"
               height="18"
@@ -572,7 +617,9 @@ const ExpenseManagement: React.FC = () => {
         {filtered.length === 0 ? (
           <div className="table-empty" style={{ padding: "48px 0" }}>
             <div className="table-empty-icon">📭</div>
-            <div className="table-empty-text">Chưa mua cho b cái gì cả !??</div>
+            <div className="table-empty-text">
+              Chưa mua cho tui cái gì cả !??
+            </div>
           </div>
         ) : (
           <div className="user-card-list">
@@ -583,7 +630,11 @@ const ExpenseManagement: React.FC = () => {
                 onEdit={() => openEdit(e)}
                 onDelete={() => setDeleteId(e.id)}
                 onEditNote={(v) => updateExpense(e.id, { userNote: v })}
+                onToggleTransferred={() =>
+                  handleToggleTransferred(e.id, !e.transferred)
+                }
                 isDeleting={deleting && deleteId === e.id}
+                isToggling={togglingId === e.id}
               />
             ))}
           </div>
@@ -740,11 +791,11 @@ const ExpenseManagement: React.FC = () => {
             <tbody>
               {filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={7}>
+                  <td colSpan={8}>
                     <div className="table-empty">
                       <div className="table-empty-icon">📭</div>
                       <div className="table-empty-text">
-                        Chưa có mua cho b được gì cả !
+                        Chưa có mua cho tui được gì cả !??
                       </div>
                     </div>
                   </td>

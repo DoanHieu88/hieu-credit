@@ -168,11 +168,13 @@ const InlineEdit: React.FC<InlineEditProps> = ({
 const UserDebtCard: React.FC<{
   debt: Debt;
   onEditNote: (v: string) => void;
-}> = ({ debt, onEditNote }) => {
+  onToggleTransferred: () => void;
+  isToggling?: boolean;
+}> = ({ debt, onEditNote, onToggleTransferred, isToggling = false }) => {
   const c = catColors[debt.category] ?? catColors["Khác"];
   const emoji = catEmoji[debt.category] ?? "📌";
   return (
-    <div className="user-card-item">
+    <div className={`user-card-item${debt.transferred ? " transferred" : ""}`}>
       <div className="uci-top">
         <div
           className="uci-cat-icon"
@@ -208,6 +210,59 @@ const UserDebtCard: React.FC<{
 
       <div className="uci-footer">
         <span className="uci-date">🗓 {debt.createdAt}</span>
+        <button
+          className={`uci-transfer-btn${debt.transferred ? " done" : ""}${isToggling ? " loading" : ""}`}
+          onClick={onToggleTransferred}
+          disabled={isToggling}
+          title={debt.transferred ? "Bỏ tích đã chuyển" : "Đánh dấu đã chuyển"}
+        >
+          {isToggling ? (
+            <>
+              <span
+                className="spinner"
+                style={{
+                  width: 14,
+                  height: 14,
+                  borderColor: "rgba(0,0,0,.15)",
+                  borderTopColor: "currentColor",
+                }}
+              />
+              Đang xử lý...
+            </>
+          ) : debt.transferred ? (
+            <>
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              Đã chuyển
+            </>
+          ) : (
+            <>
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <circle cx="12" cy="12" r="10" />
+              </svg>
+              Chưa chuyển
+            </>
+          )}
+        </button>
       </div>
     </div>
   );
@@ -240,6 +295,7 @@ const DebtManagement: React.FC = () => {
     updateDebt,
     deleteDebt,
     clearDebtsByUser,
+    markAllDebtsTransferredByUser,
     loading,
   } = useData();
 
@@ -254,6 +310,8 @@ const DebtManagement: React.FC = () => {
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [clearing, setClearing] = useState(false);
+  const [markingAll, setMarkingAll] = useState(false);
+  const [togglingId, setTogglingId] = useState<string | null>(null);
   const [form, setForm] = useState<FormData>(emptyForm(users[0]?.id ?? ""));
 
   const rawDebts = useMemo(() => {
@@ -281,6 +339,9 @@ const DebtManagement: React.FC = () => {
   }, [rawDebts, search, catFilter]);
 
   const total = filtered.reduce((s, d) => s + d.amount, 0);
+  const transferredCount = filtered.filter((d) => d.transferred).length;
+  const allTransferred =
+    filtered.length > 0 && transferredCount === filtered.length;
   const getUserName = (id: string) =>
     (usersData as User[]).find((u) => u.id === id)?.name ?? id;
 
@@ -313,6 +374,7 @@ const DebtManagement: React.FC = () => {
         amount,
         note: form.note,
         userNote: form.userNote,
+        transferred: false,
       };
       if (editItem) {
         await updateDebt(editItem.id, payload);
@@ -336,6 +398,28 @@ const DebtManagement: React.FC = () => {
       setDeleting(false);
     }
   };
+  const handleMarkAllTransferred = async (transferred: boolean) => {
+    if (!currentUser) return;
+    setMarkingAll(true);
+    try {
+      await markAllDebtsTransferredByUser(currentUser.id, transferred);
+    } finally {
+      setMarkingAll(false);
+    }
+  };
+
+  const handleToggleTransferred = async (
+    debtId: string,
+    transferred: boolean,
+  ) => {
+    setTogglingId(debtId);
+    try {
+      await updateDebt(debtId, { transferred });
+    } finally {
+      setTogglingId(null);
+    }
+  };
+
   const handleClearDebts = async () => {
     if (!clearUserId) return;
     setClearing(true);
@@ -487,6 +571,73 @@ const DebtManagement: React.FC = () => {
             <span className="usb-label">Số khoản</span>
             <span className="usb-value">{filtered.length} khoản</span>
           </div>
+          <div className="usb-divider" />
+          <div className="usb-item">
+            <span className="usb-label">Đã chuyển</span>
+            <span
+              className="usb-value"
+              style={{
+                color:
+                  transferredCount === filtered.length && filtered.length > 0
+                    ? "var(--success)"
+                    : "var(--text-secondary)",
+              }}
+            >
+              {transferredCount}/{filtered.length}
+            </span>
+          </div>
+          <button
+            className={`usb-mark-all-btn${allTransferred ? " done" : ""}`}
+            onClick={() => handleMarkAllTransferred(!allTransferred)}
+            disabled={markingAll || filtered.length === 0}
+            title={
+              allTransferred ? "Bỏ tích tất cả" : "Đánh dấu đã chuyển tất cả"
+            }
+          >
+            {markingAll ? (
+              <span
+                className="spinner"
+                style={{
+                  width: 14,
+                  height: 14,
+                  borderColor: "rgba(255,255,255,.3)",
+                  borderTopColor: "#fff",
+                }}
+              />
+            ) : allTransferred ? (
+              <>
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                Đã chuyển tất cả
+              </>
+            ) : (
+              <>
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                Chuyển tất cả
+              </>
+            )}
+          </button>
         </div>
 
         {/* Search */}
@@ -526,6 +677,10 @@ const DebtManagement: React.FC = () => {
                 key={d.id}
                 debt={d}
                 onEditNote={(v) => updateDebt(d.id, { userNote: v })}
+                onToggleTransferred={() =>
+                  handleToggleTransferred(d.id, !d.transferred)
+                }
+                isToggling={togglingId === d.id}
               />
             ))}
           </div>
@@ -666,6 +821,7 @@ const DebtManagement: React.FC = () => {
                 <th>Số tiền</th>
                 <th>Ghi chú Admin</th>
                 <th>Ghi chú User</th>
+                <th>Đã chuyển</th>
                 <th>Ngày tạo</th>
                 <th>Thao tác</th>
               </tr>
@@ -673,7 +829,7 @@ const DebtManagement: React.FC = () => {
             <tbody>
               {filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={8}>
+                  <td colSpan={9}>
                     <div className="table-empty">
                       <div className="table-empty-icon">📭</div>
                       <div className="table-empty-text">
@@ -702,6 +858,13 @@ const DebtManagement: React.FC = () => {
                     <td className="td-note">
                       <span className={d.userNote ? "note-text" : "no-note"}>
                         {d.userNote || "—"}
+                      </span>
+                    </td>
+                    <td className="td-transferred">
+                      <span
+                        className={`transfer-badge${d.transferred ? " yes" : " no"}`}
+                      >
+                        {d.transferred ? "✓ Đã chuyển" : "Chưa"}
                       </span>
                     </td>
                     <td className="td-date">{d.createdAt}</td>

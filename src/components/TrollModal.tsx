@@ -18,7 +18,7 @@ const TROLL_MAP: Record<string, TrollContent> = {
     title: "Chào mừng con nợ số 1! 🎉",
     lines: [
       "🕐 Hệ thống ghi nhận: Anh Thư vừa mở app lúc {time}",
-      "👀 Hiếu đang theo dõi từng đồng của b đó.",
+      "👀 Hiếu đang theo dõi từng đồng của bạn đó.",
       "💸 Số nợ hôm nay: vẫn nhiều vãi chưa trả...",
       "📌 Trả nợ rồi mới được ăn xiên bẩn tiếp nha bestie!",
     ],
