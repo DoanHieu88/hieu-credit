@@ -2,9 +2,9 @@ import React, { useState, useCallback } from "react";
 import { Outlet, NavLink, useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { useData } from "../context/DataContext";
+import { useToast } from "../context/ToastContext";
 import TrollModal from "./TrollModal";
 import ChangeNameModal from "./ChangeNameModal";
-import Toast from "./Toast";
 import "./Layout.css";
 
 const avatarColors = [
@@ -30,27 +30,12 @@ const routeMeta: Record<string, { title: string; sub: string }> = {
 const Layout: React.FC = () => {
   const { currentUser, logout, isAdmin, updateUserName } = useAuth();
   const { loading, reload } = useData();
+  const { showToast } = useToast();
   const navigate = useNavigate();
   const location = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [showChangeNameModal, setShowChangeNameModal] = useState(false);
-  const [toast, setToast] = useState<{
-    message: string;
-    type: "success" | "error";
-    visible: boolean;
-  }>({
-    message: "",
-    type: "success",
-    visible: false,
-  });
-
-  const showToast = useCallback(
-    (message: string, type: "success" | "error" = "success") => {
-      setToast({ message, type, visible: true });
-    },
-    [],
-  );
 
   const handleChangeName = useCallback(
     async (newName: string) => {
@@ -326,14 +311,6 @@ const Layout: React.FC = () => {
           onSave={handleChangeName}
         />
       )}
-
-      {/* Toast notification */}
-      <Toast
-        message={toast.message}
-        type={toast.type}
-        isVisible={toast.visible}
-        onClose={() => setToast((prev) => ({ ...prev, visible: false }))}
-      />
     </div>
   );
 };

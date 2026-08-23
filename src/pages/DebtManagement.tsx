@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { useAuth } from "../context/AuthContext";
 import { useData } from "../context/DataContext";
+import { useToast } from "../context/ToastContext";
 import usersData from "../data/users.json";
 import { Debt, User } from "../types";
 import Modal from "../components/Modal";
@@ -298,6 +299,7 @@ const DebtManagement: React.FC = () => {
     markAllDebtsTransferredByUser,
     loading,
   } = useData();
+  const { showToast } = useToast();
 
   const users = (usersData as User[]).filter((u) => u.role === "user");
   const [selectedUserId, setSelectedUserId] = useState<string>("all");
@@ -403,6 +405,9 @@ const DebtManagement: React.FC = () => {
     setMarkingAll(true);
     try {
       await markAllDebtsTransferredByUser(currentUser.id, transferred);
+      showToast("OK! Hiếu ghi nhận nhé !!");
+    } catch {
+      showToast("Có lỗi xảy ra, thử lại sau!", "error");
     } finally {
       setMarkingAll(false);
     }
@@ -415,6 +420,9 @@ const DebtManagement: React.FC = () => {
     setTogglingId(debtId);
     try {
       await updateDebt(debtId, { transferred });
+      showToast("OK! Hiếu ghi nhận nhé !!");
+    } catch {
+      showToast("Có lỗi xảy ra, thử lại sau!", "error");
     } finally {
       setTogglingId(null);
     }
@@ -587,7 +595,7 @@ const DebtManagement: React.FC = () => {
             </span>
           </div>
           <button
-            className={`usb-mark-all-btn${allTransferred ? " done" : ""}`}
+            className={`usb-mark-all-btn${allTransferred ? " done" : ""}${markingAll ? " loading" : ""}`}
             onClick={() => handleMarkAllTransferred(!allTransferred)}
             disabled={markingAll || filtered.length === 0}
             title={
@@ -595,15 +603,18 @@ const DebtManagement: React.FC = () => {
             }
           >
             {markingAll ? (
-              <span
-                className="spinner"
-                style={{
-                  width: 14,
-                  height: 14,
-                  borderColor: "rgba(255,255,255,.3)",
-                  borderTopColor: "#fff",
-                }}
-              />
+              <>
+                <span
+                  className="spinner"
+                  style={{
+                    width: 14,
+                    height: 14,
+                    borderColor: "rgba(255,255,255,.3)",
+                    borderTopColor: "#fff",
+                  }}
+                />
+                Đang xử lý...
+              </>
             ) : allTransferred ? (
               <>
                 <svg

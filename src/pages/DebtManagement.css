@@ -756,6 +756,12 @@ tbody tr:hover {
   opacity: 0.5;
   cursor: not-allowed;
 }
+.usb-mark-all-btn.loading {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border-color: var(--primary);
+  color: white;
+  opacity: 0.9;
+}
 
 /* ── Admin table — transferred column ───────────────────────────────────── */
 .td-transferred {

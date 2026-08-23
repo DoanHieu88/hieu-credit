@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { useAuth } from "../context/AuthContext";
 import { useData } from "../context/DataContext";
+import { useToast } from "../context/ToastContext";
 import usersData from "../data/users.json";
 import { Expense, User } from "../types";
 import Modal from "../components/Modal";
@@ -316,6 +317,7 @@ const ExpenseManagement: React.FC = () => {
     clearExpensesByUser,
     loading,
   } = useData();
+  const { showToast } = useToast();
 
   const users = (usersData as User[]).filter((u) => u.role === "user");
   const [selectedUserId, setSelectedUserId] = useState<string>("all");
@@ -417,6 +419,9 @@ const ExpenseManagement: React.FC = () => {
     setTogglingId(expenseId);
     try {
       await updateExpense(expenseId, { transferred });
+      showToast("OK! Hiếu ghi nhận nhé !!");
+    } catch {
+      showToast("Có lỗi xảy ra, thử lại sau!", "error");
     } finally {
       setTogglingId(null);
     }

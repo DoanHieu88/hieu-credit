@@ -1,28 +1,48 @@
-import React from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { AuthProvider, useAuth } from './context/AuthContext';
-import { DataProvider } from './context/DataContext';
-import Login from './pages/Login';
-import Layout from './components/Layout';
-import Dashboard from './pages/Dashboard';
-import DebtManagement from './pages/DebtManagement';
-import ExpenseManagement from './pages/ExpenseManagement';
+import React from "react";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { AuthProvider, useAuth } from "./context/AuthContext";
+import { DataProvider } from "./context/DataContext";
+import { ToastProvider } from "./context/ToastContext";
+import Login from "./pages/Login";
+import Layout from "./components/Layout";
+import Dashboard from "./pages/Dashboard";
+import DebtManagement from "./pages/DebtManagement";
+import ExpenseManagement from "./pages/ExpenseManagement";
 
-const PrivateRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+const PrivateRoute: React.FC<{ children: React.ReactNode }> = ({
+  children,
+}) => {
   const { currentUser, loading } = useAuth();
-  if (loading) return <div className="app-loading"><span className="spinner-lg" /></div>;
+  if (loading)
+    return (
+      <div className="app-loading">
+        <span className="spinner-lg" />
+      </div>
+    );
   return currentUser ? <>{children}</> : <Navigate to="/login" replace />;
 };
 
 const PublicRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { currentUser, loading } = useAuth();
-  if (loading) return <div className="app-loading"><span className="spinner-lg" /></div>;
+  if (loading)
+    return (
+      <div className="app-loading">
+        <span className="spinner-lg" />
+      </div>
+    );
   return !currentUser ? <>{children}</> : <Navigate to="/dashboard" replace />;
 };
 
 const AppRoutes: React.FC = () => (
   <Routes>
-    <Route path="/login" element={<PublicRoute><Login /></PublicRoute>} />
+    <Route
+      path="/login"
+      element={
+        <PublicRoute>
+          <Login />
+        </PublicRoute>
+      }
+    />
     <Route
       path="/"
       element={
@@ -44,7 +64,9 @@ const App: React.FC = () => (
   <BrowserRouter>
     <AuthProvider>
       <DataProvider>
-        <AppRoutes />
+        <ToastProvider>
+          <AppRoutes />
+        </ToastProvider>
       </DataProvider>
     </AuthProvider>
   </BrowserRouter>
