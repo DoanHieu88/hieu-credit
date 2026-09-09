@@ -341,6 +341,10 @@ const DebtManagement: React.FC = () => {
   }, [rawDebts, search, catFilter]);
 
   const total = filtered.reduce((s, d) => s + d.amount, 0);
+  const transferredAmount = filtered
+    .filter((d) => d.transferred)
+    .reduce((s, d) => s + d.amount, 0);
+  const remainingAmount = total - transferredAmount;
   const transferredCount = filtered.filter((d) => d.transferred).length;
   const allTransferred =
     filtered.length > 0 && transferredCount === filtered.length;
@@ -576,22 +580,22 @@ const DebtManagement: React.FC = () => {
           </div>
           <div className="usb-divider" />
           <div className="usb-item">
-            <span className="usb-label">Số khoản</span>
-            <span className="usb-value">{filtered.length} khoản</span>
+            <span className="usb-label">Đã chuyển</span>
+            <span className="usb-value" style={{ color: "var(--success)" }}>
+              {fmt(transferredAmount)}
+            </span>
           </div>
           <div className="usb-divider" />
           <div className="usb-item">
-            <span className="usb-label">Đã chuyển</span>
+            <span className="usb-label">Còn phải trả</span>
             <span
               className="usb-value"
               style={{
-                color:
-                  transferredCount === filtered.length && filtered.length > 0
-                    ? "var(--success)"
-                    : "var(--text-secondary)",
+                color: remainingAmount > 0 ? "var(--danger)" : "var(--success)",
+                fontWeight: 700,
               }}
             >
-              {transferredCount}/{filtered.length}
+              {fmt(remainingAmount)}
             </span>
           </div>
           <button
