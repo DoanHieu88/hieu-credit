@@ -297,6 +297,8 @@ const DebtManagement: React.FC = () => {
     deleteDebt,
     clearDebtsByUser,
     markAllDebtsTransferredByUser,
+    getAllExpenses,
+    getExpensesByUser,
     loading,
   } = useData();
   const { showToast } = useToast();
@@ -340,11 +342,16 @@ const DebtManagement: React.FC = () => {
     return list;
   }, [rawDebts, search, catFilter]);
 
+  const myExpenses = isAdmin()
+    ? getAllExpenses()
+    : getExpensesByUser(currentUser!.id);
+
   const total = filtered.reduce((s, d) => s + d.amount, 0);
+  const totalExpense = myExpenses.reduce((s, e) => s + e.amount, 0);
   const transferredAmount = filtered
     .filter((d) => d.transferred)
     .reduce((s, d) => s + d.amount, 0);
-  const remainingAmount = total - transferredAmount;
+  const remainingAmount = total - transferredAmount - totalExpense;
   const transferredCount = filtered.filter((d) => d.transferred).length;
   const allTransferred =
     filtered.length > 0 && transferredCount === filtered.length;

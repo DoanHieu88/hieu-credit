@@ -174,7 +174,7 @@ const Dashboard: React.FC = () => {
   const transferredDebt = myDebts
     .filter((d) => d.transferred)
     .reduce((s, d) => s + d.amount, 0);
-  const remaining = totalDebt - transferredDebt;
+  const remaining = totalDebt - transferredDebt - totalExpense;
 
   return (
     <div className="dashboard">
