@@ -1,0 +1,389 @@
+.asset-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.asset-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+.asset-sum-card,
+.asset-panel {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 18px 20px;
+}
+.asset-sum-card span {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+.asset-sum-card strong {
+  font-size: 1.15rem;
+  color: var(--text-primary);
+}
+.asset-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.asset-panel-title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.asset-panel-head .asset-panel-title {
+  margin-bottom: 0;
+}
+.pl-up {
+  color: var(--success) !important;
+}
+.pl-down {
+  color: var(--danger) !important;
+}
+.asset-chart {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.asset-chart-cap {
+  font-size: 11px;
+  fill: var(--text-muted);
+}
+.asset-chart-total {
+  font-size: 18px;
+  font-weight: 700;
+  fill: var(--text-primary);
+}
+.asset-legend {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-width: 220px;
+}
+.asset-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+}
+.asset-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.asset-legend-name {
+  font-weight: 600;
+}
+.asset-legend-val {
+  margin-left: auto;
+  color: var(--text-secondary);
+}
+.asset-table-wrap {
+  overflow-x: auto;
+}
+.asset-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+.asset-table th,
+.asset-table td {
+  padding: 10px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.asset-table .num {
+  text-align: right;
+}
+.asset-note {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+.asset-actions {
+  display: flex;
+  gap: 4px;
+}
+.asset-row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.asset-cat-add {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+.asset-cat-add .mform-input {
+  flex: 1;
+}
+.asset-cat-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+.asset-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  font-size: 0.75rem;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+.asset-chip button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+@media (max-width: 520px) {
+  .asset-row2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Mobile: bảng → thẻ ─────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .asset-page {
+    gap: 14px;
+  }
+  .asset-sum-card,
+  .asset-panel {
+    padding: 14px 16px;
+  }
+
+  /* Tổng quan: 1 thẻ dạng danh sách nhãn — giá trị */
+  .asset-summary {
+    grid-template-columns: 1fr;
+    gap: 0;
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+  .asset-sum-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    border-radius: 0;
+    box-shadow: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .asset-sum-card:last-child {
+    border-bottom: none;
+  }
+  .asset-sum-card span {
+    margin-bottom: 0;
+    font-size: 0.85rem;
+  }
+  .asset-sum-card strong {
+    font-size: 1rem;
+    text-align: right;
+  }
+
+  /* Biểu đồ */
+  .asset-chart {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  .asset-chart svg {
+    align-self: center;
+  }
+  .asset-legend {
+    flex: none;
+    min-width: 0;
+    width: 100%;
+  }
+  .asset-legend li {
+    flex-wrap: wrap;
+    font-size: 0.82rem;
+  }
+
+  /* Bảng tài sản thành danh sách thẻ */
+  .asset-table-wrap {
+    overflow-x: visible;
+  }
+  .asset-table thead {
+    display: none;
+  }
+  .asset-table,
+  .asset-table tbody {
+    display: block;
+  }
+  .asset-table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 8px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .asset-table tr:last-child {
+    border-bottom: none;
+  }
+  .asset-table td {
+    border-bottom: none;
+    padding: 2px 0;
+    white-space: normal;
+  }
+  .asset-td-cat {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+  }
+  .asset-td-name {
+    grid-column: 1;
+    grid-row: 2;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .asset-td-name .asset-note {
+    font-weight: 400;
+    margin-top: 2px;
+    margin-bottom: 4px;
+  }
+  .asset-actions {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: start;
+  }
+  .asset-table td.num {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    text-align: right;
+  }
+  .asset-table td.num::before {
+    content: attr(data-label);
+    color: var(--text-muted);
+    text-align: left;
+  }
+  .asset-td-cost {
+    grid-row: 3;
+  }
+  .asset-td-value {
+    grid-row: 4;
+  }
+  .asset-td-pl {
+    grid-row: 5;
+    font-weight: 600;
+  }
+}
+
+.asset-sync {
+  margin-top: 4px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+.asset-price {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Bộ lọc danh mục ── */
+.asset-filter {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+  scrollbar-width: none;
+}
+.asset-filter::-webkit-scrollbar {
+  display: none;
+}
+.asset-filter-chip {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.asset-filter-chip span {
+  font-size: 0.7rem;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--border);
+  color: var(--text-muted);
+}
+.asset-filter-chip:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.asset-filter-chip.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+.asset-filter-chip.active span {
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+}
+
+/* ── Dòng tổng cuối bảng (dùng chung cho trang Nợ) ── */
+.asset-table tfoot td {
+  font-weight: 700;
+  border-bottom: none;
+  border-top: 2px solid var(--border);
+}
+@media (max-width: 640px) {
+  .asset-table tfoot {
+    display: block;
+  }
+  .asset-table tfoot tr {
+    display: block;
+    padding: 10px 0 0;
+    border-top: 2px solid var(--border);
+  }
+  .asset-table tfoot td:not(.num) {
+    display: none;
+  }
+  .asset-table tfoot td {
+    border-top: none;
+  }
+}
+
+.asset-sum-sub {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+@media (max-width: 640px) {
+  .asset-sum-card:has(.asset-sum-sub) {
+    flex-wrap: wrap;
+  }
+  .asset-sum-sub {
+    flex-basis: 100%;
+    text-align: right;
+    margin-top: 0;
+  }
+}

@@ -87,3 +87,58 @@ export interface DataContextType {
     transferred: boolean,
   ) => Promise<void>;
 }
+
+/** Khoản tài sản / đầu tư — chỉ admin quản lý */
+export interface Asset {
+  id: string;
+  name: string;
+  /** Danh mục tài khoản, vd "Ngân hàng", "Chứng khoán" */
+  category: string;
+  /** Vốn đã bỏ ra */
+  cost: number;
+  /** Giá trị hiện tại (VNĐ) — tự tính lại khi F5 nếu có priceSource */
+  value: number;
+  note: string;
+  /** Nguồn giá tự động: Binance (crypto, giá USDT) hoặc bảng giá VPS (chứng khoán VN) */
+  priceSource?: "binance" | "vnstock";
+  /** Mã: "SOL", "SHB"... */
+  symbol?: string;
+  /** Số lượng coin / cổ phiếu đang nắm */
+  quantity?: number;
+  /** Giá lần cập nhật gần nhất (USDT với crypto, VNĐ với cổ phiếu) */
+  lastPrice?: number;
+  /** Thời điểm cập nhật giá (ISO) */
+  priceAt?: string;
+}
+
+/** Khoản nợ của chính mình (vay ngân hàng, thẻ tín dụng, vay người quen...) — chỉ admin */
+export interface Liability {
+  id: string;
+  name: string;
+  /** Chủ nợ, vd "VPBank", "Thẻ tín dụng TCB" */
+  lender: string;
+  /** Dư nợ còn lại */
+  remaining: number;
+  /** Số tiền phải trả mỗi tháng */
+  monthlyPayment: number;
+  /** Lãi suất %/năm (0 nếu không lãi) */
+  interestRate: number;
+  /** Ngày đến hạn trong tháng (1–31), 0 = không cố định */
+  dueDay: number;
+  note: string;
+}
+
+/** Khoản chi cố định hàng tháng — chỉ admin */
+export interface FixedExpense {
+  id: string;
+  name: string;
+  category: string;
+  amount: number;
+  /** Ngày đến hạn trong tháng (1–31), 0 = không cố định — dùng khi đóng hằng tháng */
+  dueDay: number;
+  /** Chu kỳ đóng (tháng), mặc định 1. `amount` luôn là số tiền quy ra mỗi tháng */
+  periodMonths?: number;
+  /** Hạn đóng kế tiếp (YYYY-MM-DD) — dùng khi chu kỳ > 1 tháng */
+  nextDueDate?: string;
+  note: string;
+}
