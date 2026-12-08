@@ -1,0 +1,110 @@
+[
+  {
+    "id": "seed-mbs-shb",
+    "rev": 2,
+    "name": "SHB",
+    "category": "Chứng khoán",
+    "cost": 16019640,
+    "value": 11817000,
+    "note": "MBS DH4538 · CP thường · giá TB 13,692",
+    "priceSource": "vnstock",
+    "symbol": "SHB",
+    "quantity": 1170
+  },
+  {
+    "id": "seed-mbs-shb-07",
+    "rev": 2,
+    "name": "SHB (07)",
+    "category": "Chứng khoán",
+    "cost": 410760,
+    "value": 303000,
+    "note": "MBS DH4538 · CP chờ về (07) · giá TB 13,692",
+    "priceSource": "vnstock",
+    "symbol": "SHB",
+    "quantity": 30
+  },
+  {
+    "id": "seed-mbs-shs",
+    "rev": 2,
+    "name": "SHS",
+    "category": "Chứng khoán",
+    "cost": 6320400,
+    "value": 4720000,
+    "note": "MBS DH4538 · CP thường · giá TB 15,801",
+    "priceSource": "vnstock",
+    "symbol": "SHS",
+    "quantity": 400
+  },
+  {
+    "id": "seed-mbs-cash",
+    "name": "Tiền trong TK MBS",
+    "category": "Chứng khoán",
+    "cost": 716,
+    "value": 716,
+    "note": "MBS DH4538 · tiền dư (tài sản ròng − giá trị danh mục)"
+  },
+  {
+    "id": "seed-crypto-usdt",
+    "rev": 2,
+    "name": "USDT",
+    "category": "Crypto",
+    "cost": 3869130,
+    "value": 3869130,
+    "note": "Stablecoin · vốn 148.73 USDT",
+    "priceSource": "binance",
+    "symbol": "USDT",
+    "quantity": 148.73467643
+  },
+  {
+    "id": "seed-crypto-sol",
+    "rev": 2,
+    "name": "SOL",
+    "category": "Crypto",
+    "cost": 3547740,
+    "value": 2437738,
+    "note": "Vốn 136.38 USDT",
+    "priceSource": "binance",
+    "symbol": "SOL",
+    "quantity": 1.5885775
+  },
+  {
+    "id": "seed-crypto-eth",
+    "rev": 2,
+    "name": "ETH",
+    "category": "Crypto",
+    "cost": 2498610,
+    "value": 1698690,
+    "note": "Vốn 96.05 USDT",
+    "priceSource": "binance",
+    "symbol": "ETH",
+    "quantity": 0.04605797
+  },
+  {
+    "id": "seed-crypto-bnb",
+    "rev": 2,
+    "name": "BNB",
+    "category": "Crypto",
+    "cost": 1860495,
+    "value": 1255938,
+    "note": "Vốn 71.52 USDT",
+    "priceSource": "binance",
+    "symbol": "BNB",
+    "quantity": 0.10994395
+  },
+  {
+    "id": "seed-sgrow-041226",
+    "name": "S-GROW: Túi Thịnh Vượng",
+    "category": "Tiết kiệm",
+    "cost": 10000000,
+    "value": 10000000,
+    "note": "HĐ ĐNĐT-041226 · 6,5%/năm · kỳ hạn 21 ngày (~04/12 → 25/12/2026) · lãi dự kiến trước thuế +37.397đ · được rút trước hạn"
+  },
+  {
+    "id": "seed-bank-anloi-041",
+    "name": "TK tiền gửi An Lợi",
+    "category": "Ngân hàng",
+    "cost": 16300,
+    "value": 16300,
+    "note": "TK …041"
+  }
+]

@@ -3,6 +3,7 @@ import { useAuth } from "../context/AuthContext";
 import { useData } from "../context/DataContext";
 import { useToast } from "../context/ToastContext";
 import usersData from "../data/users.json";
+import { personName } from "../utils/people";
 import { Expense, User } from "../types";
 import Modal from "../components/Modal";
 import ConfirmDialog from "../components/ConfirmDialog";
@@ -357,8 +358,7 @@ const ExpenseManagement: React.FC = () => {
   }, [rawExpenses, search, catFilter]);
 
   const total = filtered.reduce((s, e) => s + e.amount, 0);
-  const getUserName = (id: string) =>
-    (usersData as User[]).find((u) => u.id === id)?.name ?? id;
+  const getUserName = personName;
 
   const openAdd = () => {
     setForm(emptyForm(currentUser!.id));

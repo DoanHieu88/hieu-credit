@@ -786,3 +786,88 @@ tbody tr:hover {
   background: #f1f5f9;
   color: #94a3b8;
 }
+
+/* ── Chia tiền nhiều người ─────────────────────────────────────────────── */
+.split-toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1.5px dashed var(--primary);
+  border-radius: var(--radius-md);
+  background: var(--primary-light);
+  cursor: pointer;
+}
+.split-toggle input {
+  margin-top: 3px;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary);
+}
+.split-toggle strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--primary-dark);
+}
+.split-toggle small {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+.split-people {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.split-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+.split-chip input {
+  accent-color: var(--primary);
+}
+.split-chip.on {
+  border-color: var(--primary);
+  background: var(--primary-light);
+  color: var(--primary-dark);
+}
+.split-chip em {
+  font-style: normal;
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.split-add {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.split-add .mform-input {
+  flex: 1;
+}
+.split-preview {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+.split-preview strong {
+  color: var(--primary-dark);
+  font-size: 1rem;
+}
+.split-preview small {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}

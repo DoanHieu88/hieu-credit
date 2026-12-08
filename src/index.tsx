@@ -12,21 +12,20 @@ root.render(
   </React.StrictMode>,
 );
 
-// Register Service Worker for PWA
+// Service Worker (PWA) — chỉ dùng khi build production.
+// Khi dev: gỡ SW cũ để không bị cache bundle (code cũ) và không gây lỗi update.
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    // Force update: unregister old SW then register new
-    navigator.serviceWorker.getRegistrations().then((registrations) => {
-      registrations.forEach((reg) => reg.unregister());
+  if (process.env.NODE_ENV === "production") {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker
+        .register("/service-worker.js")
+        .then((reg) => reg.update())
+        .catch((err) => console.warn("[SW] Registration failed:", err));
     });
-
+  } else {
     navigator.serviceWorker
-      .register("/service-worker.js")
-      .then((reg) => {
-        console.log("[SW] Registered:", reg.scope);
-        // Force update if available
-        reg.update();
-      })
-      .catch((err) => console.warn("[SW] Registration failed:", err));
-  });
+      .getRegistrations()
+      .then((regs) => regs.forEach((reg) => reg.unregister()))
+      .catch(() => {});
+  }
 }

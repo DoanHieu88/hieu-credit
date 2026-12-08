@@ -1,5 +1,5 @@
 /* Hiếu Credit — Service Worker */
-const CACHE_NAME = "hieu-credit-v1";
+const CACHE_NAME = "hieu-credit-v2";
 
 // Files to cache for offline shell
 const PRECACHE_URLS = [
@@ -37,9 +37,9 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
 
-  // Always fetch Google Apps Script API from network
-  if (url.hostname.includes("script.google.com")) {
-    event.respondWith(fetch(event.request));
+  // Chỉ xử lý request cùng origin. API bên ngoài (Google Apps Script,
+  // Binance, VPS, tỷ giá...) đi thẳng ra mạng, không cache → giá luôn mới.
+  if (url.origin !== self.location.origin || event.request.method !== "GET") {
     return;
   }
 

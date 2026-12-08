@@ -2,8 +2,14 @@ import React, { useState, useMemo, useEffect } from "react";
 import { useAuth } from "../context/AuthContext";
 import { useData } from "../context/DataContext";
 import { useToast } from "../context/ToastContext";
-import usersData from "../data/users.json";
-import { Debt, User } from "../types";
+import {
+  externalId,
+  externalPeople,
+  isExternalId,
+  loginUsers,
+  personName,
+} from "../utils/people";
+import { Debt } from "../types";
 import Modal from "../components/Modal";
 import ConfirmDialog from "../components/ConfirmDialog";
 import "../components/ConfirmDialog.css";
@@ -277,7 +283,14 @@ type FormData = {
   amount: string;
   note: string;
   userNote: string;
+  /** Tên người ngoài khi chọn "Người khác" trong dropdown */
+  newPerson: string;
+  /** Chế độ chia tiền nhiều người */
+  split: boolean;
+  splitIds: string[];
+  includeMe: boolean;
 };
+const NEW_PERSON = "__new__";
 const emptyForm = (userId: string): FormData => ({
   userId,
   category: CATEGORIES[0],
@@ -285,7 +298,18 @@ const emptyForm = (userId: string): FormData => ({
   amount: "",
   note: "",
   userNote: "",
+  newPerson: "",
+  split: false,
+  splitIds: [],
+  includeMe: true,
 });
+
+const fmtVnd = (n: number) =>
+  new Intl.NumberFormat("vi-VN", { style: "currency", currency: "VND" }).format(n);
+
+/** Chia đều, làm tròn LÊN tới 1.000đ cho dễ chuyển khoản */
+const splitShare = (total: number, people: number) =>
+  people > 0 ? Math.ceil(total / people / 1000) * 1000 : 0;
 
 const DebtManagement: React.FC = () => {
   const { currentUser, isAdmin } = useAuth();
@@ -303,7 +327,12 @@ const DebtManagement: React.FC = () => {
   } = useData();
   const { showToast } = useToast();
 
-  const users = (usersData as User[]).filter((u) => u.role === "user");
+  // User đăng nhập + người ngoài (suy ra từ dữ liệu nợ / chi tiêu)
+  const users = useMemo(
+    () => [...loginUsers, ...externalPeople(getAllDebts(), getAllExpenses())],
+    [getAllDebts, getAllExpenses],
+  );
+  const [newSplitPerson, setNewSplitPerson] = useState("");
   const [selectedUserId, setSelectedUserId] = useState<string>("all");
   const [search, setSearch] = useState("");
   const [catFilter, setCatFilter] = useState("all");
@@ -355,8 +384,7 @@ const DebtManagement: React.FC = () => {
   const transferredCount = filtered.filter((d) => d.transferred).length;
   const allTransferred =
     filtered.length > 0 && transferredCount === filtered.length;
-  const getUserName = (id: string) =>
-    (usersData as User[]).find((u) => u.id === id)?.name ?? id;
+  const getUserName = personName;
 
   const openAdd = () => {
     setForm(emptyForm(isAdmin() ? (users[0]?.id ?? "") : currentUser!.id));
@@ -371,17 +399,93 @@ const DebtManagement: React.FC = () => {
       amount: String(d.amount),
       note: d.note,
       userNote: d.userNote,
+      newPerson: "",
+      split: false,
+      splitIds: [],
+      includeMe: true,
     });
   };
 
+  const splitCount = form.splitIds.length + (form.includeMe ? 1 : 0);
+  const splitTotal = Number(String(form.amount).replace(/[^0-9]/g, "")) || 0;
+  const share = splitShare(splitTotal, splitCount);
+
+  const toggleSplitId = (id: string) =>
+    setForm((prev) => ({
+      ...prev,
+      splitIds: prev.splitIds.includes(id)
+        ? prev.splitIds.filter((x) => x !== id)
+        : [...prev.splitIds, id],
+    }));
+
+  const addSplitPerson = () => {
+    const name = newSplitPerson.trim();
+    if (!name) return;
+    const id = externalId(name);
+    setForm((prev) =>
+      prev.splitIds.includes(id) ? prev : { ...prev, splitIds: [...prev.splitIds, id] },
+    );
+    setNewSplitPerson("");
+  };
+
+  // Chia tiền: tạo 1 khoản nợ cho mỗi người được chọn (trừ mình)
+  const handleSplitSave = async () => {
+    if (!form.debtName.trim() || !splitTotal) {
+      showToast("Nhập tên khoản và số tiền", "error");
+      return;
+    }
+    if (form.splitIds.length === 0) {
+      showToast("Chọn ít nhất 1 người để chia", "error");
+      return;
+    }
+    const splitNote = `Chia ${fmtVnd(splitTotal)} / ${splitCount} người${
+      form.includeMe ? " (gồm mình)" : ""
+    }`;
+    setSaving(true);
+    let done = 0;
+    try {
+      // Tuần tự để Apps Script không bị ghi chồng
+      for (const userId of form.splitIds) {
+        await addDebt({
+          userId,
+          category: form.category,
+          debtName: form.debtName.trim(),
+          amount: share,
+          note: form.note.trim() ? `${splitNote} · ${form.note.trim()}` : splitNote,
+          userNote: "",
+          transferred: false,
+        });
+        done++;
+      }
+      showToast(`Đã chia ${fmtVnd(share)} cho ${done} người`);
+      setAddOpen(false);
+    } catch {
+      showToast(
+        `Lỗi sau khi đã thêm ${done}/${form.splitIds.length} người — kiểm tra lại danh sách`,
+        "error",
+      );
+    } finally {
+      setSaving(false);
+    }
+  };
+
   const handleSave = async () => {
+    if (!editItem && form.split) return handleSplitSave();
     if (!form.debtName.trim() || !form.amount) return;
     const amount = Number(String(form.amount).replace(/[^0-9]/g, ""));
     if (!amount) return;
+    let userId = isAdmin() ? form.userId : currentUser!.id;
+    if (isAdmin() && userId === NEW_PERSON) {
+      if (!form.newPerson.trim()) {
+        showToast("Nhập tên người nợ", "error");
+        return;
+      }
+      userId = externalId(form.newPerson);
+    }
     setSaving(true);
     try {
       const payload = {
-        userId: isAdmin() ? form.userId : currentUser!.id,
+        userId,
         category: form.category,
         debtName: form.debtName.trim(),
         amount,
@@ -457,7 +561,20 @@ const DebtManagement: React.FC = () => {
 
   const renderForm = (isEditMode: boolean) => (
     <div className="form-stack">
-      {isAdmin() && (
+      {isAdmin() && !isEditMode && (
+        <label className="split-toggle">
+          <input
+            type="checkbox"
+            checked={form.split}
+            onChange={(e) => setForm((prev) => ({ ...prev, split: e.target.checked }))}
+          />
+          <span>
+            <strong>Chia tiền cho nhiều người</strong>
+            <small>Nhập tổng tiền đã chi, chọn người — mỗi người được ghi nợ phần của mình</small>
+          </span>
+        </label>
+      )}
+      {isAdmin() && !(form.split && !isEditMode) && (
         <div className="mform-group">
           <label className="mform-label">Tài khoản</label>
           <select
@@ -466,12 +583,97 @@ const DebtManagement: React.FC = () => {
             value={form.userId}
             onChange={handleFormChange}
           >
-            {users.map((u) => (
-              <option key={u.id} value={u.id}>
-                {u.name}
-              </option>
-            ))}
+            <optgroup label="Tài khoản đăng nhập">
+              {loginUsers.map((u) => (
+                <option key={u.id} value={u.id}>
+                  {u.name}
+                </option>
+              ))}
+            </optgroup>
+            <optgroup label="Người ngoài (không đăng nhập)">
+              {users
+                .filter((u) => isExternalId(u.id))
+                .map((u) => (
+                  <option key={u.id} value={u.id}>
+                    {u.name}
+                  </option>
+                ))}
+              <option value={NEW_PERSON}>➕ Người khác (nhập tên)…</option>
+            </optgroup>
           </select>
+          {form.userId === NEW_PERSON && (
+            <input
+              type="text"
+              name="newPerson"
+              className="mform-input"
+              style={{ marginTop: 8 }}
+              placeholder="Tên người nợ, vd: Tuấn"
+              value={form.newPerson}
+              onChange={handleFormChange}
+              autoFocus
+            />
+          )}
+        </div>
+      )}
+      {isAdmin() && form.split && !isEditMode && (
+        <div className="mform-group">
+          <label className="mform-label">Chia cho</label>
+          <div className="split-people">
+            <label className={`split-chip${form.includeMe ? " on" : ""}`}>
+              <input
+                type="checkbox"
+                checked={form.includeMe}
+                onChange={(e) => setForm((prev) => ({ ...prev, includeMe: e.target.checked }))}
+              />
+              Mình
+            </label>
+            {Array.from(
+              new Set([...users.map((u) => u.id), ...form.splitIds]),
+            ).map((id) => (
+              <label key={id} className={`split-chip${form.splitIds.includes(id) ? " on" : ""}`}>
+                <input
+                  type="checkbox"
+                  checked={form.splitIds.includes(id)}
+                  onChange={() => toggleSplitId(id)}
+                />
+                {personName(id)}
+                {isExternalId(id) && <em>ngoài</em>}
+              </label>
+            ))}
+          </div>
+          <div className="split-add">
+            <input
+              className="mform-input"
+              placeholder="Thêm người ngoài, vd: Tuấn"
+              value={newSplitPerson}
+              onChange={(e) => setNewSplitPerson(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  addSplitPerson();
+                }
+              }}
+            />
+            <button type="button" className="btn btn-ghost" onClick={addSplitPerson}>
+              Thêm
+            </button>
+          </div>
+          <div className="split-preview">
+            {splitTotal && splitCount ? (
+              <>
+                {fmtVnd(splitTotal)} ÷ {splitCount} người ≈ <strong>{fmtVnd(share)}</strong> /
+                người
+                <small>
+                  Ghi nợ cho {form.splitIds.length} người
+                  {form.splitIds.length > 0 && `: ${form.splitIds.map(personName).join(", ")}`}
+                  {form.includeMe && " · mình tự trả phần của mình"}
+                  {share * splitCount !== splitTotal && " · đã làm tròn lên 1.000đ"}
+                </small>
+              </>
+            ) : (
+              "Nhập số tiền và chọn người để xem mỗi người trả bao nhiêu"
+            )}
+          </div>
         </div>
       )}
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
@@ -491,7 +693,9 @@ const DebtManagement: React.FC = () => {
           </select>
         </div>
         <div className="mform-group">
-          <label className="mform-label">Số tiền (VNĐ)</label>
+          <label className="mform-label">
+            {form.split && !isEditMode ? "Tổng tiền đã chi (VNĐ)" : "Số tiền (VNĐ)"}
+          </label>
           <input
             type="number"
             name="amount"
@@ -553,6 +757,8 @@ const DebtManagement: React.FC = () => {
             />
           ) : isEditMode ? (
             "Cập nhật"
+          ) : form.split ? (
+            `Chia cho ${form.splitIds.length} người`
           ) : (
             "Thêm mới"
           )}

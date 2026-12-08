@@ -1,0 +1,35 @@
+[
+  {
+    "id": "seed-bank-loan-391",
+    "rev": 2,
+    "name": "Vay tín chấp HSBC",
+    "lender": "HSBC · TK vay …391",
+    "remaining": 16282901,
+    "monthlyPayment": 5000000,
+    "interestRate": 0,
+    "dueDay": 0,
+    "note": "Trả HSBC ~5tr/tháng (gồm cả thẻ Visa …4768) · cập nhật lãi suất, ngày đến hạn"
+  },
+  {
+    "id": "seed-bank-visa-4768",
+    "rev": 2,
+    "name": "Thẻ tín dụng HSBC Visa Chuẩn",
+    "lender": "HSBC · thẻ …4768",
+    "remaining": 2614703,
+    "monthlyPayment": 0,
+    "interestRate": 0,
+    "dueDay": 0,
+    "note": "Đã tính chung trong khoản trả 5tr/tháng của vay HSBC"
+  },
+  {
+    "id": "seed-mb-jcb-7604",
+    "rev": 2,
+    "name": "Thẻ tín dụng MB JCB Platinum",
+    "lender": "MB Bank · thẻ …7604",
+    "remaining": 6113255,
+    "monthlyPayment": 6113255,
+    "interestRate": 0,
+    "dueDay": 0,
+    "note": "Trả hết dư nợ hằng tháng · hạn mức 75tr (còn 68.886.745)"
+  }
+]

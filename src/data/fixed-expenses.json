@@ -1,0 +1,28 @@
+[
+  {
+    "id": "seed-fixed-rent",
+    "name": "Tiền phòng",
+    "category": "Nhà ở",
+    "amount": 4300000,
+    "dueDay": 0,
+    "periodMonths": 3,
+    "nextDueDate": "2027-01-01",
+    "note": "4,3tr/tháng · đóng 3 tháng/lần (12,9tr) vào đầu tháng 1, 4, 7, 10"
+  },
+  {
+    "id": "seed-fixed-food",
+    "name": "Tiền ăn",
+    "category": "Ăn uống",
+    "amount": 5000000,
+    "dueDay": 0,
+    "note": "Dao động 4–5tr/tháng · lấy mức cao để dự phòng"
+  },
+  {
+    "id": "seed-fixed-sibling",
+    "name": "Tiền cho em",
+    "category": "Gia đình",
+    "amount": 2000000,
+    "dueDay": 0,
+    "note": ""
+  }
+]
